@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spectral.exe</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="os-container">
+        <!-- Title Bar -->
+        <div class="title-bar">
+            <div class="title-bar-left">
+                <div class="logo">
+                    <span class="logo-icon">⬥</span>
+                    <span class="logo-text">Spectral.exe</span>
+                </div>
+            </div>
+            <div class="title-bar-center">
+                <div class="system-time" id="systemTime"></div>
+            </div>
+            <div class="title-bar-right">
+                <button class="title-btn minimize-btn" title="Minimize">—</button>
+                <button class="title-btn maximize-btn" title="Maximize">□</button>
+                <button class="title-btn close-btn" title="Close">✕</button>
+            </div>
+        </div>
+
+        <!-- Browser Chrome -->
+        <div class="browser-chrome">
+            <!-- Tab Bar -->
+            <div class="tab-bar" id="tabBar">
+                <div class="tabs-container" id="tabsContainer"></div>
+                <button class="new-tab-btn" id="newTabBtn" title="New Tab">+</button>
+            </div>
+
+            <!-- Navigation Bar -->
+            <div class="nav-bar">
+                <div class="nav-controls">
+                    <button class="nav-btn" id="backBtn" title="Back">◀</button>
+                    <button class="nav-btn" id="forwardBtn" title="Forward">▶</button>
+                    <button class="nav-btn" id="reloadBtn" title="Reload">⟳</button>
+                    <button class="nav-btn" id="homeBtn" title="Home">⌂</button>
+                </div>
+                
+                <div class="url-bar-container">
+                    <div class="url-bar">
+                        <span class="url-protocol" id="urlProtocol">spectral://</span>
+                        <input type="text" class="url-input" id="urlInput" placeholder="Enter URL or search...">
+                        <button class="url-action-btn" id="goBtn" title="Go">→</button>
+                    </div>
+                </div>
+
+                <div class="nav-actions">
+                    <button class="nav-btn" id="bookmarkBtn" title="Bookmark this page">★</button>
+                    <button class="nav-btn" id="bookmarksBtn" title="Show bookmarks">☰</button>
+                    <button class="nav-btn" id="settingsBtn" title="Settings">⚙</button>
+                </div>
+            </div>
+
+            <!-- Bookmarks Bar -->
+            <div class="bookmarks-bar" id="bookmarksBar"></div>
+        </div>
+
+        <!-- Browser Content Area -->
+        <div class="browser-content" id="browserContent">
+            <div class="viewport-container" id="viewportContainer"></div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-bar" id="loadingBar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Bookmarks Manager Modal -->
+    <div class="modal" id="bookmarksModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Bookmarks Manager</h2>
+                <button class="modal-close" id="closeBookmarksModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="bookmarks-list" id="bookmarksList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "spectral-browser",
+  "version": "1.0.0",
+  "description": "Spectral.exe - Next-Generation Browser Operating System",
+  "main": "index.html",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'No build step required'",
+    "deploy": "netlify deploy --prod"
+  },
+  "keywords": [
+    "browser",
+    "os",
+    "spectral",
+    "rgb",
+    "gamer"
+  ],
+  "author": "Spectral Team",
+  "license": "MIT",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}
