@@ -11,26 +11,9 @@ class SpectralBrowser {
         
         // URL Override System
         // Format: 'match_url': { type: 'html'|'fetch'|'github', content: '...' or url: '...' or githubUrl: '...' }
-        this.urlOverrides = {
-            // HTML overrides (plain text, base64, or URI encoded)
-            // Example: 'https://example.com/custom': { type: 'html', content: '<h1>Custom Page</h1>' }
-            
-            // Fetch overrides (fetch HTML from URL and load as blob)
-            // Example: 'https://example.com/proxy': { type: 'fetch', url: 'https://realsite.com/page.html' }
-            
-            // GitHub Pages overrides
-            // Format: Match any protocol/domain, map to real GitHub Pages URL
-            // The custom domain path gets replaced with the GitHub Pages path
-            // Example: 'myapp.com': { type: 'github', githubUrl: 'https://user.github.io' }
-            // Then: myapp.com/docs/index.html → user.github.io/docs/index.html
-            //       http://myapp.com/app.js → user.github.io/app.js
-            //       custom://myapp.com/page → user.github.io/page
-            
-            // Add your custom overrides here:
-            // 'example.com': { type: 'github', githubUrl: 'https://myuser.github.io' },
-            // 'https://example.com/custom': { type: 'html', content: 'PGgxPkhlbGxvPC9oMT4=' }, // base64
-            // 'custom://app': { type: 'fetch', url: 'https://myapp.com/index.html' },
-        };
+        this.urlOverrides = {};
+  // load JSON overrides from GitHub
+  this.fetchOverridesFromGitHub();
         
         this.init();
     }
@@ -1505,6 +1488,26 @@ class SpectralBrowser {
             return false;
         }
     }
+async fetchOverridesFromGitHub() {
+  try {
+    const rawUrl = 'https://raw.githubusercontent.com/kbsigmaboy67/s/main/overrides.json';
+    const res = await fetch(rawUrl);
+    if (res.ok) {
+      this.urlOverrides = await res.json();
+    }
+  } catch (e) {
+    console.error(e);
+  }
+
+  // then load local overrides if they exist
+  const local = localStorage.getItem('spectral_url_overrides');
+  if (local) {
+    this.urlOverrides = {
+      ...this.urlOverrides,
+      ...JSON.parse(local)
+    };
+  }
+}
 
     toggleCloudSync() {
         this.cloudSyncEnabled = !this.cloudSyncEnabled;
